@@ -1,0 +1,19 @@
+module tb_or64;
+
+    reg  [63:0] a,b;
+    wire [63:0] out;
+
+    or64 uut(
+        .a(a),
+        .b(b),
+        .out(out)
+    );
+
+    initial begin
+        a=64'hFFFF0000FFFF0000; b=64'h0000FFFF0000FFFF; #10;
+        a=64'h0000000000000000; b=64'hFFFFFFFFFFFFFFFF; #10;
+        a=64'hAAAAAAAAAAAAAAAA; b=64'h5555555555555555; #10;
+        $finish;
+    end
+
+endmodule
